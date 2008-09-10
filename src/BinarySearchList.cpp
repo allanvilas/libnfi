@@ -27,7 +27,7 @@ BinarySearchList::~BinarySearchList()
     free(big_array_);
 }
 
-bool BinarySearchList::add(const char *url, size_t url_size)
+void BinarySearchList::add(const char *url, size_t url_size)
 {
     if (url_size > big_array_alloc_size_ - big_array_size_) {
         size_t new_size = ((big_array_alloc_size_ + url_size)
@@ -43,7 +43,7 @@ bool BinarySearchList::add(const char *url, size_t url_size)
     big_array_size_ += url_size;
 }
 
-bool BinarySearchList::reset()
+void BinarySearchList::reset()
 {
     indices_.clear();
     big_array_size_ = 0;

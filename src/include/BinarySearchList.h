@@ -27,8 +27,8 @@ class BinarySearchList
         BinarySearchList();
         ~BinarySearchList();
 
-        bool add(const char *url, size_t url_size);
-        bool reset();
+        void add(const char *url, size_t url_size);
+        void reset();
 
         size_t get_count() { return indices_.size(); }
 
