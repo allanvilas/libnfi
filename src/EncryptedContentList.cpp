@@ -1,3 +1,4 @@
+#include <fstream>
 #include <stdexcept>
 #include <sstream>
 #include <string>
@@ -14,10 +15,9 @@ namespace libnfi {
 
 void EncryptedContentList::read(const char *filename)
 {
-    reset();
-
-    open(filename);
-    if (fail()) {
+    ifstream f;
+    f.open(filename);
+    if (f.fail()) {
         string err("Unable to open \"");
         err += filename;
         err += + "\" for reading";
@@ -26,16 +26,16 @@ void EncryptedContentList::read(const char *filename)
 
     // Read the number of lines
     string line;
-    std::getline(*this, line);
+    std::getline(f, line);
     size_t numlines = unscramble_linecnt(line);
     // Read the URLs
-    while (std::getline(*this, line)) {
+    while (std::getline(f, line)) {
         string unscrambled = unscramble_http(line);
         add(unscrambled.c_str(), unscrambled.size());
         if (get_count() == numlines)
             break;
     }
-    close();
+    f.close();
 
     // Make sure the header information matches
     if (get_count() != numlines)
