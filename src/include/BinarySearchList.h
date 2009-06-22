@@ -34,6 +34,8 @@ class BinarySearchList
 
     public:
         bool find(const char *url, size_t url_size);
+
+        void eat(BinarySearchList &other);
 };
 
 }

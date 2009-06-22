@@ -67,4 +67,15 @@ bool BinarySearchList::find(const char *url, size_t url_size)
     return false;
 }
 
+void BinarySearchList::eat(BinarySearchList &other)
+{
+    if (big_array_)
+        free(big_array_);
+
+    indices_ = other.indices_;
+    big_array_ = other.big_array_;
+    big_array_size_ = other.big_array_size_;
+    big_array_alloc_size_ = other.big_array_alloc_size_;
+}
+
 }
