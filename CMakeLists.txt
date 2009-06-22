@@ -5,7 +5,8 @@ project(libnfi)
 set(CPACK_PACKAGE_VERSION "1.0")
 set(CPACK_PACKAGE_CONTACT
     "NetFilter Support Team <support@netfilter.com.br>")
-set(CPACK_DEBIAN_PACKAGE_NAME "libnfi")
+set(CPACK_DEBIAN_PACKAGE_NAME "libnfi-dev")
+set(CPACK_DEBIAN_PACKAGE_SECTION "devel")
 set(CPACK_DEBIAN_PACKAGE_ARCHITECTURE "i386")
 set(CPACK_DEBIAN_PACKAGE_DESCRIPTION
     "A library to interact with the NetFilter content lists.")
