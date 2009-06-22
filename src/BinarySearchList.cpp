@@ -2,6 +2,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <stdexcept>
+#include <vector>
 
 #include "BinarySearchList.h"
 
@@ -16,7 +17,8 @@ namespace libnfi {
 BinarySearchList::BinarySearchList()
     : big_array_((char *)malloc(CHUNK_SIZE)),
       big_array_size_(0),
-      big_array_alloc_size_(CHUNK_SIZE)
+      big_array_alloc_size_(CHUNK_SIZE),
+      indices_(new vector<index_node_t>)
 {
     if (!big_array_)
         throw bad_alloc();
@@ -24,8 +26,10 @@ BinarySearchList::BinarySearchList()
 
 BinarySearchList::~BinarySearchList()
 {
-    assert(big_array_);
-    free(big_array_);
+    if (big_array_)
+        free(big_array_);
+
+    delete indices_;
 }
 
 void BinarySearchList::add(const char *url, size_t url_size)
@@ -40,25 +44,25 @@ void BinarySearchList::add(const char *url, size_t url_size)
         big_array_alloc_size_ = new_size;
     }
     memcpy(big_array_ + big_array_size_, url, url_size);
-    indices_.push_back(index_node_t(big_array_ + big_array_size_, url_size));
+    indices_->push_back(index_node_t(big_array_ + big_array_size_, url_size));
     big_array_size_ += url_size;
 }
 
 void BinarySearchList::reset()
 {
-    indices_.clear();
+    indices_->clear();
     big_array_size_ = 0;
 }
 
 bool BinarySearchList::find(const char *url, size_t url_size)
 {
-    register size_t high = indices_.size() - 1, low = 0;
+    register size_t high = indices_->size() - 1, low = 0;
     while (low <= high) {
         size_t mid = (low + high) / 2;
-        int k = memcmp(url, indices_[mid].str,
-                MIN(url_size, indices_[mid].size));
+        int k = memcmp(url, (*indices_)[mid].str,
+                MIN(url_size, (*indices_)[mid].size));
         if (k == 0)
-            return url_size >= indices_[mid].size;
+            return url_size >= (*indices_)[mid].size;
         else if (k < 0)
             high = mid - 1;
         else
@@ -71,11 +75,15 @@ void BinarySearchList::eat(BinarySearchList &other)
 {
     if (big_array_)
         free(big_array_);
-
-    indices_ = other.indices_;
     big_array_ = other.big_array_;
+    other.big_array_ = NULL;
     big_array_size_ = other.big_array_size_;
     big_array_alloc_size_ = other.big_array_alloc_size_;
+
+    delete indices_;
+    indices_ = other.indices_;
+    other.indices_ = NULL;
+
 }
 
 }

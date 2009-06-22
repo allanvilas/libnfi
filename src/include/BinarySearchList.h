@@ -21,7 +21,7 @@ class BinarySearchList
         size_t big_array_size_;
         size_t big_array_alloc_size_;
 
-        std::vector<index_node_t> indices_;
+        std::vector<index_node_t> *indices_;
 
     protected:
         BinarySearchList();
@@ -30,12 +30,12 @@ class BinarySearchList
         void add(const char *url, size_t url_size);
         void reset();
 
-        size_t get_count() { return indices_.size(); }
+        size_t get_count() { return indices_->size(); }
+
+        void eat(BinarySearchList &other);
 
     public:
         bool find(const char *url, size_t url_size);
-
-        void eat(BinarySearchList &other);
 };
 
 }

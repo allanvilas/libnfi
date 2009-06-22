@@ -77,7 +77,7 @@ void WildcardContentList::read(const char *filename)
         line = StringUtils::trim(line);
         if (line.empty() || line[0] == '#')
             continue;
-        entries_.push_back(line);
+        entries_->push_back(line);
     }
 
     close();
@@ -85,12 +85,17 @@ void WildcardContentList::read(const char *filename)
 
 bool WildcardContentList::find(const char *url, size_t url_size)
 {
-    for (list<string>::const_iterator it = entries_.begin();
-            it != entries_.end(); ++it) {
+    for (list<string>::const_iterator it = entries_->begin();
+            it != entries_->end(); ++it) {
         if (match(it->c_str(), url, url_size))
             return true;
     }
     return false;
+}
+
+void WildcardContentList::eat(WildcardContentList &other)
+{
+    entries_.reset(other.entries_.release());
 }
 
 }

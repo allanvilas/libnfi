@@ -17,6 +17,8 @@ class EncryptedContentList : private std::ifstream, public BinarySearchList
 
     public:
         void read(const char *filename);
+
+        void eat(EncryptedContentList &other) { BinarySearchList::eat(other); }
 };
 
 }
