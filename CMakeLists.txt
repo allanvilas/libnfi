@@ -2,7 +2,9 @@ cmake_minimum_required(VERSION 2.6)
 
 project(libnfi)
 
-set(CPACK_PACKAGE_VERSION "1.0")
+set(CPACK_PACKAGE_VERSION_MAJOR "1")
+set(CPACK_PACKAGE_VERSION_MINOR "0")
+set(CPACK_PACKAGE_VERSION_PATCH "0")
 set(CPACK_PACKAGE_CONTACT
     "NetFilter Support Team <support@netfilter.com.br>")
 set(CPACK_DEBIAN_PACKAGE_NAME "libnfi-dev")
