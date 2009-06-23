@@ -1,3 +1,4 @@
+#include <fstream>
 #include <list>
 #include <stdexcept>
 #include <string>
@@ -64,8 +65,9 @@ bool WildcardContentList::match(const char *pattern,
 
 void WildcardContentList::read(const char *filename)
 {
-    open(filename);
-    if (fail()) {
+    ifstream f;
+    f.open(filename);
+    if (f.fail()) {
         string err("Unable to open \"");
         err += filename;
         err += "\" for reading";
@@ -73,14 +75,13 @@ void WildcardContentList::read(const char *filename)
     }
 
     string line;
-    while (std::getline(*this, line)) {
+    while (std::getline(f, line)) {
         line = StringUtils::trim(line);
         if (line.empty() || line[0] == '#')
             continue;
         entries_->push_back(line);
     }
-
-    close();
+    f.close();
 }
 
 bool WildcardContentList::find(const char *url, size_t url_size)
