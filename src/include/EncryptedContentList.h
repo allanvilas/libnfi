@@ -16,8 +16,6 @@ class EncryptedContentList : public BinarySearchList
 
     public:
         void read(const char *filename);
-
-        void eat(EncryptedContentList &other) { BinarySearchList::eat(other); }
 };
 
 }
