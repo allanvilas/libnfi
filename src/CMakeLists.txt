@@ -18,6 +18,7 @@ set(libnfi_sources
 
 set(libnfi_headers
     include/BinarySearchList.h
+    include/ContentList.h
     include/EncryptedContentList.h
     include/StringUtils.h
     include/WildcardContentList.h

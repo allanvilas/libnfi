@@ -4,9 +4,11 @@
 #include <list>
 #include <string>
 
+#include "ContentList.h"
+
 namespace libnfi {
 
-class WildcardContentList
+class WildcardContentList : public ContentList
 {
     private:
         std::list<std::string> entries_;

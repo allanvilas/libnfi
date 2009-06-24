@@ -3,9 +3,11 @@
 
 #include <vector>
 
+#include "ContentList.h"
+
 namespace libnfi {
 
-class BinarySearchList
+class BinarySearchList : public ContentList
 {
     private:
         struct index_node_t
@@ -16,9 +18,6 @@ class BinarySearchList
             index_node_t(const char *str, size_t size)
                 : str(str), size(size) {}
         };
-
-        BinarySearchList(const BinarySearchList &);
-        const BinarySearchList &operator =(const BinarySearchList &);
 
         char *big_array_;
         size_t big_array_size_;
