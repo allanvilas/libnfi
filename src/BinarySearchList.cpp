@@ -6,7 +6,8 @@
 
 #include "BinarySearchList.h"
 
-#define CHUNK_SIZE 1024
+#define EXPECTED_LIST_SIZE 50000
+#define CHUNK_SIZE (1024 * 50)
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 
@@ -21,6 +22,7 @@ BinarySearchList::BinarySearchList()
 {
     if (!big_array_)
         throw bad_alloc();
+    indices_.reserve(EXPECTED_LIST_SIZE);
 }
 
 BinarySearchList::~BinarySearchList()
@@ -37,6 +39,10 @@ void BinarySearchList::add(const char *url, size_t url_size)
         char *mem = (char *)realloc(big_array_, new_size);
         if (!mem)
             throw bad_alloc();
+        size_t diff = (size_t)(mem - big_array_);
+        for (std::vector<index_node_t>::iterator it = indices_.begin();
+                it < indices_.end(); ++it)
+            it->str = (const char *)((size_t)(it->str) + diff);
         big_array_ = mem;
         big_array_alloc_size_ = new_size;
     }
@@ -53,7 +59,7 @@ void BinarySearchList::reset()
 
 bool BinarySearchList::find(const char *url, size_t url_size)
 {
-    register size_t high = indices_.size() - 1, low = 0;
+    register size_t low = 0, high = indices_.size() - 1;
     while (low <= high) {
         size_t mid = (low + high) / 2;
         int k = memcmp(url, indices_[mid].str,
