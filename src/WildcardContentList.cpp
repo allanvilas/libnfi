@@ -79,6 +79,7 @@ void WildcardContentList::read(const char *filename)
         line = StringUtils::trim(line);
         if (line.empty() || line[0] == '#')
             continue;
+        StringUtils::uppercase(line);
         entries_.push_back(line);
     }
     f.close();

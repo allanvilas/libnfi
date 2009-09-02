@@ -27,4 +27,13 @@ string StringUtils::trim_right(const string &str, const char *delims)
     return res;
 }
 
+void StringUtils::uppercase(string &str)
+{
+    string::size_type size(str.size());
+    for (string::size_type i = 0; i < size; ++i) {
+        if (str[i] >= 'a' && str[i] <= 'z')
+            str[i] -= 32;
+    }
+}
+
 }
