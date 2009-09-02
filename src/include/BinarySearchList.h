@@ -25,9 +25,14 @@ class BinarySearchList : public ContentList
 
         std::vector<index_node_t> indices_;
 
+        void realloc(size_t size);
+
     protected:
         BinarySearchList();
         virtual ~BinarySearchList();
+
+        void reserve(size_t size, size_t num_urls);
+        void trim() { realloc(big_array_size_); }
 
         void add(const char *url, size_t url_size);
         void reset();

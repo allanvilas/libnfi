@@ -28,6 +28,16 @@ void EncryptedContentList::read(const char *filename)
     string line;
     std::getline(f, line);
     size_t numlines = unscramble_linecnt(line);
+
+    // Find the size of the entries
+    std::streampos start = f.tellg();
+    f.seekg(0, std::fstream::end);
+    std::streampos end = f.tellg();
+    f.seekg(start, std::fstream::beg);
+
+    // Reserve the expected space required
+    reserve(end - start, numlines);
+
     // Read the URLs
     while (std::getline(f, line)) {
         string unscrambled = unscramble_http(line);

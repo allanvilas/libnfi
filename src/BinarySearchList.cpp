@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <cassert>
 #include <cstdlib>
 #include <cstring>
@@ -6,46 +7,56 @@
 
 #include "BinarySearchList.h"
 
-#define EXPECTED_LIST_SIZE 50000
-#define CHUNK_SIZE (1024 * 50)
-
-#define MIN(a, b) ((a) < (b) ? (a) : (b))
+#define CHUNK_SIZE (100 * 1024)
 
 using namespace std;
 
 namespace libnfi {
 
 BinarySearchList::BinarySearchList()
-    : big_array_((char *)malloc(CHUNK_SIZE)),
+    : big_array_(NULL),
       big_array_size_(0),
-      big_array_alloc_size_(CHUNK_SIZE)
+      big_array_alloc_size_(0)
 {
-    if (!big_array_)
-        throw bad_alloc();
-    indices_.reserve(EXPECTED_LIST_SIZE);
 }
 
 BinarySearchList::~BinarySearchList()
 {
-    assert(big_array_);
-    free(big_array_);
+    if (big_array_)
+        free(big_array_);
+}
+
+inline void BinarySearchList::realloc(size_t size)
+{
+    char *mem = reinterpret_cast<char *>(::realloc(big_array_, size));
+    if (!mem)
+        throw bad_alloc();
+    big_array_ = mem;
+    big_array_alloc_size_ = size;
+
+    intptr_t diff = mem - big_array_;
+    if (diff) {
+        for (std::vector<index_node_t>::iterator it = indices_.begin();
+                it < indices_.end(); ++it)
+            it->str += diff;
+    }
+}
+
+void BinarySearchList::reserve(size_t size, size_t num_urls)
+{
+    indices_.reserve(num_urls);
+    if (big_array_alloc_size_ < size)
+        realloc(size);
 }
 
 void BinarySearchList::add(const char *url, size_t url_size)
 {
     if (url_size > big_array_alloc_size_ - big_array_size_) {
-        size_t new_size = ((big_array_alloc_size_ + url_size)
-                / CHUNK_SIZE + 1) * CHUNK_SIZE;
-        char *mem = (char *)realloc(big_array_, new_size);
-        if (!mem)
-            throw bad_alloc();
-        size_t diff = (size_t)(mem - big_array_);
-        for (std::vector<index_node_t>::iterator it = indices_.begin();
-                it < indices_.end(); ++it)
-            it->str = (const char *)((size_t)(it->str) + diff);
-        big_array_ = mem;
-        big_array_alloc_size_ = new_size;
+        size_t new_size = big_array_alloc_size_;
+        new_size += ((url_size / CHUNK_SIZE) + 1) * CHUNK_SIZE;
+        realloc(new_size);
     }
+
     memcpy(big_array_ + big_array_size_, url, url_size);
     indices_.push_back(index_node_t(big_array_ + big_array_size_, url_size));
     big_array_size_ += url_size;
@@ -63,7 +74,7 @@ bool BinarySearchList::find(const char *url, size_t url_size)
     while (low <= high) {
         size_t mid = (low + high) / 2;
         int k = memcmp(url, indices_[mid].str,
-                MIN(url_size, indices_[mid].size));
+                std::min(url_size, indices_[mid].size));
         if (k == 0)
             return url_size >= indices_[mid].size;
         else if (k < 0)
