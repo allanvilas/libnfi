@@ -36,7 +36,7 @@ void EncryptedContentList::read(const char *filename)
     f.seekg(start, std::fstream::beg);
 
     // Reserve the expected space required
-    reserve(end - start, numlines);
+    reserve((end - start) / 2, numlines);
 
     // Read the URLs
     while (std::getline(f, line)) {

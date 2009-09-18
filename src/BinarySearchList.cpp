@@ -70,9 +70,9 @@ void BinarySearchList::reset()
 
 bool BinarySearchList::find(const char *url, size_t url_size)
 {
-    register size_t low = 0, high = indices_.size() - 1;
+    register int32_t low = 0, high = indices_.size() - 1;
     while (low <= high) {
-        size_t mid = (low + high) / 2;
+        int32_t mid = (low + high) / 2;
         int k = memcmp(url, indices_[mid].str,
                 std::min(url_size, indices_[mid].size));
         if (k == 0)
