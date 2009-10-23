@@ -40,16 +40,12 @@ bool WildcardContentList::match(const char *pattern,
                     return true;
 
                 {
-                    bool found = false;
                     char c1 = c == '\\' ? *p : c;
-                    for (--p; !found && n != str_size; ++n) {
-                        if (str[n] == c1)
-                            found = true;
+                    for (--p; n != str_size; ++n) {
+                        if (str[n] == c1 && match(p, str + n, str_size - n))
+                            return true;
                     }
-                    if (found && (c = *p++))
-                        continue;
-                    else
-                        return false;
+                    return false;
                 }
                 break;
 
@@ -60,6 +56,7 @@ bool WildcardContentList::match(const char *pattern,
         }
         ++n;
     }
+
     return n == str_size;
 }
 
