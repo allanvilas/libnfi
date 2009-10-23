@@ -1,14 +1,14 @@
-#define RETURN_SUCCESS 0
-#define RETURN_FAILURE -1
-
 #include "EncryptedContentList.h"
 #include "WildcardContentList.h"
 #include "config.h"
 
+#define RETURN_SUCCESS 0
+#define RETURN_FAILURE -1
+
 #define TEST_CRYPT_BLOCK "HTTP://IMAGES.GOOGLE.COM/TESTE"
 #define TEST_CRYPT_ALLOW "HTTP://WWW.TESTE.COM.BR/"
-#define TEST_WILD_BLOCK  "http://www.netfilter.com.es/"
-#define TEST_WILD_ALLOW  "http://www.google.com/teste"
+#define TEST_WILD_BLOCK  "HTTP://WWW.NETFILTER.COM.ES/"
+#define TEST_WILD_ALLOW  "HTTP://WWW.GOOGLE.COM/TESTE"
 
 int main(int argc, char **argv)
 {

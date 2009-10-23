@@ -7,7 +7,7 @@ if(CMAKE_COMPILER_IS_GNUCXX)
     set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} -ggdb")
 endif(CMAKE_COMPILER_IS_GNUCXX)
 
-include_directories(${libnfi_SOURCE_DIR}/include ${CMAKE_BINARY_DIR}/tests)
+include_directories(${libnfi_SOURCE_DIR}/src/include ${CMAKE_BINARY_DIR}/tests)
 link_directories(${libnfi_BINARY_DIR})
 
 set(TESTS_DATA_DIR ${CMAKE_SOURCE_DIR}/tests/data CACHE INTERNAL "")
