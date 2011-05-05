@@ -6,7 +6,7 @@ Build-Depends: debhelper (>= 7.0.50~), cmake
 Standards-Version: 3.9.1
 Homepage: http://www.netfilter.com.br/
 
-Package: libnfi
+Package: libnfi-dev
 Architecture: any
 Depends: ${shlibs:Depends}, ${misc:Depends}
 Description: interface to the NetFilter content lists
