@@ -1,0 +1,13 @@
+Source: libnfi
+Section: utils
+Priority: optional
+Maintainer: Fernando Tarlá Cardoso Lemos <fernando@netfilter.com.br>
+Build-Depends: debhelper (>= 7.0.50~), cmake
+Standards-Version: 3.9.1
+Homepage: http://www.netfilter.com.br/
+
+Package: libnfi
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: interface to the NetFilter content lists
+ libnfi provides a simple interface to the NetFilter content lists.

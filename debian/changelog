@@ -1,0 +1,5 @@
+libnfi (1.0.0-1) unstable; urgency=low
+
+  * Initial release
+
+ -- Fernando Tarlá Cardoso Lemos <fernando@netfilter.com.br>  Thu, 05 May 2011 16:04:53 -0300
