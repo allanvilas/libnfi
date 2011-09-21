@@ -9,6 +9,11 @@ set(CPACK_PACKAGE_VERSION_PATCH "0")
 set(CPACK_SOURCE_GENERATOR "TGZ")
 set(CPACK_SOURCE_PACKAGE_FILE_NAME "${PROJECT_NAME}-${CPACK_PACKAGE_VERSION_MAJOR}.${CPACK_PACKAGE_VERSION_MINOR}.${CPACK_PACKAGE_VERSION_PATCH}")
 
+set(CPACK_PACKAGE_CONTACT "NetFilter Support Team <support@netfilter.com.br>")
+set(CPACK_DEBIAN_PACKAGE_NAME "libnfi-dev")
+set(CPACK_DEBIAN_PACKAGE_SECTION "devel")
+set(CPACK_DEBIAN_PACKAGE_DESCRIPTION "A library for integration with the NetFilter content lists.")
+
 include(CPack)
 
 add_subdirectory(src)
