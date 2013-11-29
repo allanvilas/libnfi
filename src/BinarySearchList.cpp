@@ -4,6 +4,7 @@
 #include <cstring>
 #include <stdexcept>
 #include <vector>
+#include <unistd.h>
 
 #include "BinarySearchList.h"
 
