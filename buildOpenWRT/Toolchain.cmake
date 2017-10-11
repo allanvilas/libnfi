@@ -11,9 +11,9 @@ SET(USER_LIMIT OFF)
 #SET(OPENWRT_DIR /home/netfilter/openwrt-mt7620/openwrt)
 #SET(OPENWRT_TOOLCHAIN toolchain-mipsel_24kec+dsp_gcc-4.8-linaro_uClibc-0.9.33.2)
 #SET(OPENWRT_TARGET target-mipsel_24kec+dsp_uClibc-0.9.33.2)
-SET(OPENWRT_DIR /home/azureuser/build/openwrt)
-SET(OPENWRT_TOOLCHAIN toolchain-mipsel_24kec+dsp_gcc-4.8-linaro_musl-1.1.10)
-SET(OPENWRT_TARGET target-mipsel_24kec+dsp_musl-1.1.10)
+SET(OPENWRT_DIR /home/azureuser/SDK/OpenWrt-SDK-15.05-ramips-mt7620_gcc-4.8-linaro_uClibc-0.9.33.2.Linux-x86_64)
+SET(OPENWRT_TOOLCHAIN toolchain-mipsel_24kec+dsp_gcc-4.8-linaro_uClibc-0.9.33.2)
+SET(OPENWRT_TARGET target-mipsel_24kec+dsp_uClibc-0.9.33.2)
 
 SET(OPENWRT_STAGING ${OPENWRT_DIR}/staging_dir)
 
