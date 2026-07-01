@@ -9,7 +9,7 @@ include_directories(./include)
 
 set(libnfi_sources
     BinarySearchList.cpp
-    EncryptedContentList.cpp
+    PlainContentList.cpp
     StringUtils.cpp
     WildcardContentList.cpp
     CACHE INTERNAL "")
@@ -17,7 +17,7 @@ set(libnfi_sources
 set(libnfi_headers
     include/BinarySearchList.h
     include/ContentList.h
-    include/EncryptedContentList.h
+    include/PlainContentList.h
     include/StringUtils.h
     include/WildcardContentList.h
     CACHE INTERNAL "")

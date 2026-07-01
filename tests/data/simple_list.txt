@@ -1,0 +1,5 @@
+# Sample plain-text content list (one URL prefix per line, sorted or not
+# -- PlainContentList sorts entries automatically on load)
+HTTP://IMAGES.GOOGLE.COM/TESTE
+HTTP://WWW.EXAMPLE.COM/
+HTTP://WWW.SAMPLE.ORG/
