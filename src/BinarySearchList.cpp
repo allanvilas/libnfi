@@ -29,13 +29,14 @@ BinarySearchList::~BinarySearchList()
 
 inline void BinarySearchList::realloc(size_t size)
 {
+    char *old_array = big_array_;
     char *mem = reinterpret_cast<char *>(::realloc(big_array_, size));
     if (!mem)
         throw bad_alloc();
-    big_array_ = mem;
     big_array_alloc_size_ = size;
 
-    intptr_t diff = mem - big_array_;
+    intptr_t diff = mem - old_array;
+    big_array_ = mem;
     if (diff) {
         for (std::vector<index_node_t>::iterator it = indices_.begin();
                 it < indices_.end(); ++it)
