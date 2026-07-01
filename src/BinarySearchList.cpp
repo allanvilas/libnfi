@@ -69,6 +69,19 @@ void BinarySearchList::reset()
     big_array_size_ = 0;
 }
 
+bool BinarySearchList::less_than(const index_node_t &a, const index_node_t &b)
+{
+    int k = memcmp(a.str, b.str, std::min(a.size, b.size));
+    if (k != 0)
+        return k < 0;
+    return a.size < b.size;
+}
+
+void BinarySearchList::sort()
+{
+    std::sort(indices_.begin(), indices_.end(), less_than);
+}
+
 bool BinarySearchList::find(const char *url, size_t url_size)
 {
     register int32_t low = 0, high = indices_.size() - 1;

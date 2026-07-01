@@ -26,6 +26,7 @@ class BinarySearchList : public ContentList
         std::vector<index_node_t> indices_;
 
         void realloc(size_t size);
+        static bool less_than(const index_node_t &a, const index_node_t &b);
 
     protected:
         BinarySearchList();
@@ -36,6 +37,7 @@ class BinarySearchList : public ContentList
 
         void add(const char *url, size_t url_size);
         void reset();
+        void sort();
 
         size_t get_count() { return indices_.size(); }
 
