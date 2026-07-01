@@ -1,6 +1,8 @@
 #ifndef _LIBNFI_CONTENT_LIST_H
 #define _LIBNFI_CONTENT_LIST_H
 
+#include <cstddef>
+
 namespace libnfi {
 
 class ContentList
